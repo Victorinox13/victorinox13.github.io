@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cap Clash: flick caps, beat your friends</title>
-<meta name="description" content="Cap Clash is a party game for iPhone and iPad. Two teams flick bottle caps across the mat onto each other's fields. Play on one phone, or lay up to four phones end to end.">
+<meta name="description" content="Cap Clash is a party game for iPhone and iPad. Two teams flick bottle caps across the mat onto each other's fields, and the first to 20 wins. Play on one phone, take on the bot, or lay up to four phones together.">
 <meta name="theme-color" content="#0D1729">
 <meta name="apple-itunes-app" content="app-id=6829208121">
 <link rel="icon" href="/capclash/assets/cap-emblem.svg" type="image/svg+xml">
@@ -250,6 +250,7 @@
 }
 @media (max-width: 400px) { .tile { width: calc(50% - 8px); height: 136px; font-size: 21px; } }
 .tile-gold { color: var(--ink); background: var(--gold-grad); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.5), 0 8px 26px rgba(245, 163, 0, 0.45); }
+.tile-purple { color: #fff; background: linear-gradient(180deg, #B88CFF, #7340D9); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.5), 0 8px 26px rgba(115, 64, 217, 0.5); }
 .tile-cyan { color: #fff; background: linear-gradient(180deg, var(--cyan), #1473BF); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.5), 0 8px 26px rgba(20, 115, 191, 0.5); }
 .tile svg { height: 56px; width: auto; }
 .phones-copy .display { font-size: clamp(30px, 4.4vw, 40px); }
@@ -298,7 +299,7 @@
         <span aria-hidden="true" style="--i:0">C</span><span aria-hidden="true" style="--i:1">A</span><span aria-hidden="true" style="--i:2">P</span><span aria-hidden="true" class="gap" style="--i:3"></span><span aria-hidden="true" style="--i:4">C</span><span aria-hidden="true" style="--i:5">L</span><span aria-hidden="true" style="--i:6">A</span><span aria-hidden="true" style="--i:7">S</span><span aria-hidden="true" style="--i:8">H</span>
       </h1>
       <p class="tagline">Flick caps. Beat your friends.</p>
-      <p class="lead">A party game for the table. Two teams flick bottle caps across the mat onto each other's fields. Play on one phone, or lay up to four phones end to end.</p>
+      <p class="lead">A party game for the table. Two teams flick bottle caps across the mat onto each other's fields, and the first to 20 wins. Play on one phone, take on the bot, or lay up to four phones together.</p>
       <div class="hero-actions">
         <a class="btn btn-gold" href="https://apps.apple.com/app/cap-clash/id6829208121">Download on the App Store</a>
         <a class="btn btn-glass" href="#how">How to play</a>
@@ -437,7 +438,7 @@
         </li>
         <li class="rule" style="--tint:#F8C359">
           <img src="/capclash/assets/howto/shoot.jpg" alt="" width="360" height="656" loading="lazy">
-          <div><h3>Shooting</h3><p>Swipe or drag forward from your cap; the line shows where it goes. Switch style with the blue or orange dot in your corner.</p></div>
+          <div><h3>Shooting</h3><p>Swipe quickly from your cap, or push forward slowly like a pool cue; the line shows where it goes.</p></div>
         </li>
         <li class="rule" style="--tint:#6DD1B3">
           <img src="/capclash/assets/howto/move.jpg" alt="" width="360" height="428" loading="lazy">
@@ -447,13 +448,25 @@
           <img src="/capclash/assets/howto/score.jpg" alt="" width="360" height="782" loading="lazy">
           <div><h3>Scoring</h3><p>Caps on the other team's fields score 1, 2 or 3. Your score shows at your end.</p></div>
         </li>
+        <li class="rule" style="--tint:#F8C359">
+          <span class="chip-big" style="--c:#F5A300" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="#fff"><path d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V17h3v3H8v-3h3v-2.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V5h3V3Zm0 4H6v1a2 2 0 0 0 1 1.7V7Zm10 0v2.7A2 2 0 0 0 18 8V7h-1Z"/></svg>
+          </span>
+          <div><h3>First to 20</h3><p>Reach 20 first, then choose: finish the game, or open a new bottle and play on to 40, then a final to 60. Only a game played out pays Crowns.</p></div>
+        </li>
         <li class="rule" style="--tint:#ED5D66">
           <img src="/capclash/assets/howto/boss.jpg" alt="" width="360" height="307" loading="lazy">
-          <div><h3>BOSS HIT!</h3><p>Land a cap on the BOSS field between the other team's posts.</p></div>
+          <div><h3>BOSS HIT!</h3><p>Land a cap on the BOSS field between the other team's posts: that team loses 5 points (never below 0).</p></div>
         </li>
         <li class="rule" style="--tint:#EF8BCE">
           <img src="/capclash/assets/howto/joker.jpg" alt="" width="360" height="335" loading="lazy">
-          <div><h3>Joker</h3><p>After a round: shake your phone. Once per team per game.</p></div>
+          <div><h3>Joker</h3><p>After a round: tap your Joker card on the table. Once per team per game.</p></div>
+        </li>
+        <li class="rule" style="--tint:#6DCFE4">
+          <span class="chip-big" style="--c:#1FB5D6" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="#fff"><path d="M13.5 2 5 13.5h6L9.5 22 19 10h-6.2L13.5 2Z"/></svg>
+          </span>
+          <div><h3>Power-ups</h3><p>A team 6 points or more behind gets a power-up on the table: Sweep, Aim, Dodge or Throw. Tap it before your shot.</p></div>
         </li>
         <li class="rule" style="--tint:#FCA46A">
           <span class="chip-big" style="--c:#FA731A" aria-hidden="true">
@@ -475,9 +488,23 @@
         </li>
         <li class="rule" style="--tint:#A483E7">
           <img src="/capclash/assets/howto/chaos.jpg" alt="" width="360" height="638" loading="lazy">
-          <div><h3>Chaos mode</h3><p>Table trouble for 1–3 rounds: spills, a cat, a fold in the mat, wind and more.</p></div>
+          <div><h3>Chaos mode</h3><p>Table trouble every round: spills, a cat, holes in the mat, wind and more. What it leaves stays a few rounds.</p></div>
         </li>
       </ul>
+    </section>
+
+    <section class="phones" aria-labelledby="bot-title">
+      <div class="tiles" aria-hidden="true">
+        <div class="tile tile-purple">
+          <svg viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="7.5" r="4.2"/><path d="M4 20.5c0-4.2 3.6-7 8-7s8 2.8 8 7a.9.9 0 0 1-.9.9H4.9a.9.9 0 0 1-.9-.9Z"/></svg>
+          <span>1 Player</span>
+        </div>
+      </div>
+      <div class="phones-copy">
+        <h2 class="display" id="bot-title">Nobody around? Beat the bot</h2>
+        <p>Play a whole game on your own against the bot. Your first game sets your Rank; every win lifts it, and the bot gets sharper as you climb.</p>
+        <p>Leave it for more than a day and a half and your Rank slowly drops, so come back for your daily game.</p>
+      </div>
     </section>
 
     <section class="phones" aria-labelledby="phones-title">
@@ -500,7 +527,7 @@
       </div>
       <div class="phones-copy">
         <h2 class="display" id="phones-title">One phone or the whole table</h2>
-        <p>Pass one phone around, or lay 2, 3 or 4 phones in a line, the bottom of one against the top of the next. The mat runs across all the screens.</p>
+        <p>Pass one phone around, or lay 2, 3 or 4 phones together: bottom to bottom, each top edge toward its own team. The mat runs across all the screens, and the lobby shows the host where each phone goes.</p>
         <p>Playing on one phone stays free. With the Party Pass you host games on 2, 3 or 4 phones, and anyone who joins plays free.</p>
         <p class="phones-cta"><a class="btn btn-gold" href="https://apps.apple.com/app/cap-clash/id6829208121">Download on the App Store</a></p>
       </div>
