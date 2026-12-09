@@ -404,3 +404,76 @@ fieldset.field legend { padding: 0; margin-bottom: 7px; font-size: 15px; font-we
 }
 
 .nowrap { white-space: nowrap; }
+
+/* ---------- NameDrop steps (namedrop.html): a row of phone screens to swipe through ---------- */
+
+.lang-switch {
+  display: inline-flex;
+  gap: 4px;
+  margin-top: 14px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--glass);
+  box-shadow: inset 0 0 0 1px var(--glass-line);
+}
+.lang-switch button {
+  min-width: 52px;
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--faint);
+  font: 900 14px/1 var(--rounded);
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+.lang-switch button[aria-pressed="true"] { background: var(--gold-grad); color: var(--ink); }
+
+.nd-steps {
+  display: flex;
+  gap: 22px;
+  margin: 0 calc(50% - 50vw);
+  padding: 8px max(16px, calc(50vw - 380px)) 28px;
+  scroll-padding-inline: max(16px, calc(50vw - 380px));
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.nd-steps::-webkit-scrollbar { display: none; }
+.nd-step {
+  flex: 0 0 min(300px, 78vw);
+  scroll-snap-align: start;
+}
+.nd-text {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  margin: 0 0 12px;
+  font-family: var(--brand);
+  font-weight: 800;
+  font-size: 22px;
+  line-height: 1.1;
+  color: var(--text);
+}
+.nd-num {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--gold-grad);
+  color: var(--ink);
+  font: 900 17px/1 var(--rounded);
+}
+.nd-step img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 5px solid #000;
+  border-radius: 40px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18), 0 18px 40px rgba(0, 0, 0, 0.45);
+  background: #000;
+}

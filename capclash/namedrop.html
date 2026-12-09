@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Turn off NameDrop | Cap Clash</title>
+<meta name="description" content="When two iPhones touch, NameDrop can pop up. How to turn it off, in five steps.">
+<meta name="theme-color" content="#0D1729">
+<meta name="apple-itunes-app" content="app-id=6829208121">
+<link rel="icon" href="/capclash/assets/cap-emblem.svg" type="image/svg+xml">
+<link rel="icon" href="/capclash/assets/icon-64.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="/capclash/assets/icon-180.png">
+<link rel="stylesheet" href="/capclash/assets/site.css?v=4">
+</head>
+<body>
+<div class="wrap narrow">
+
+  <header class="topbar">
+    <a class="brand" href="/capclash/" aria-label="Cap Clash home">
+      <img src="/capclash/assets/cap-emblem.svg" alt="" width="34" height="34">
+      <span class="brand-text"><span>CAP CLASH</span></span>
+    </a>
+    <nav aria-label="Cap Clash">
+      <a href="/capclash/support.html">Support</a>
+      <a href="/capclash/feedback.html">Feedback</a>
+      <a href="/capclash/contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page-head">
+      <h1 class="display" data-l="en">Turn off NameDrop</h1>
+      <h1 class="display" data-l="nl" lang="nl" hidden>NameDrop uitzetten</h1>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-set="en" aria-pressed="true">EN</button>
+        <button type="button" data-set="nl" aria-pressed="false" lang="nl">NL</button>
+      </div>
+    </div>
+
+    <ol class="nd-steps" aria-label="Steps">
+      <li class="nd-step">
+        <p class="nd-text"><span class="nd-num">1</span><span data-l="en">Getting this when your iPhones touch?</span><span data-l="nl" lang="nl" hidden>Krijg je dit als je iPhones tegen elkaar legt?</span></p>
+        <img data-src="1" src="/capclash/assets/namedrop/en/1.jpg" alt="" width="718" height="1560">
+      </li>
+      <li class="nd-step">
+        <p class="nd-text"><span class="nd-num">2</span><span data-l="en">Settings › General</span><span data-l="nl" lang="nl" hidden>Instellingen › Algemeen</span></p>
+        <img data-src="2" src="/capclash/assets/namedrop/en/2.jpg" alt="" width="718" height="1560" loading="lazy">
+      </li>
+      <li class="nd-step">
+        <p class="nd-text"><span class="nd-num">3</span><span>AirDrop</span></p>
+        <img data-src="3" src="/capclash/assets/namedrop/en/3.jpg" alt="" width="718" height="1560" loading="lazy">
+      </li>
+      <li class="nd-step">
+        <p class="nd-text"><span class="nd-num">4</span><span data-l="en">Turn off Bringing Devices Together</span><span data-l="nl" lang="nl" hidden>Zet Apparaten samenbrengen uit</span></p>
+        <img data-src="4" src="/capclash/assets/namedrop/en/4.jpg" alt="" width="718" height="1560" loading="lazy">
+      </li>
+      <li class="nd-step">
+        <p class="nd-text"><span class="nd-num">5</span><span data-l="en">Done. AirDrop itself keeps working.</span><span data-l="nl" lang="nl" hidden>Klaar. AirDrop zelf blijft werken.</span></p>
+        <img data-src="5" src="/capclash/assets/namedrop/en/5.jpg" alt="" width="718" height="1560" loading="lazy">
+      </li>
+    </ol>
+  </main>
+
+  <footer class="foot">
+    <p>© 2026 Victor Deleeck</p>
+    <nav aria-label="Footer">
+      <a href="/capclash/">Cap Clash</a>
+      <a href="/capclash/privacy.html">Privacy</a>
+      <a href="/capclash/contact.html">Contact</a>
+    </nav>
+  </footer>
+</div>
+<script>
+  // The language: ?lang=nl|en, else the browser's (Dutch for nl-*, English otherwise); the
+  // switch changes it. The steps' screens are in that language too.
+  (function () {
+    var asked = new URLSearchParams(location.search).get("lang");
+    var lang = asked === "nl" || asked === "en" ? asked : ((navigator.language || "").toLowerCase().indexOf("nl") === 0 ? "nl" : "en");
+    function show(next) {
+      lang = next;
+      document.documentElement.lang = lang;
+      document.querySelectorAll("[data-l]").forEach(function (el) { el.hidden = el.getAttribute("data-l") !== lang; });
+      document.querySelectorAll("[data-src]").forEach(function (img) { img.src = "/capclash/assets/namedrop/" + lang + "/" + img.getAttribute("data-src") + ".jpg"; });
+      document.querySelectorAll("[data-set]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-set") === lang)); });
+      document.title = lang === "nl" ? "NameDrop uitzetten | Cap Clash" : "Turn off NameDrop | Cap Clash";
+    }
+    document.querySelectorAll("[data-set]").forEach(function (b) {
+      b.addEventListener("click", function () { show(b.getAttribute("data-set")); });
+    });
+    show(lang);
+  })();
+</script>
+</body>
+</html>
