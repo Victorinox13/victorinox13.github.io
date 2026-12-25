@@ -2,559 +2,185 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cap Clash: flick caps, beat your friends</title>
-<meta name="description" content="Cap Clash is a party game for iPhone and iPad. Two teams flick bottle caps across the mat onto each other's fields, and the first to 20 wins. Play on one phone, take on the bot, or lay up to four phones together.">
+<meta name="description" content="Cap Clash is a party game for iPhone and iPad. Flick bottle caps into the other team's fields and get to 15 first. Play on one phone, online, or on up to four phones that form one mat.">
 <meta name="theme-color" content="#0D1729">
-<meta name="apple-itunes-app" content="app-id=6829208121">
-<link rel="icon" href="/capclash/assets/cap-emblem.svg" type="image/svg+xml">
-<link rel="icon" href="/capclash/assets/icon-64.png" sizes="64x64" type="image/png">
-<link rel="apple-touch-icon" href="/capclash/assets/icon-180.png">
+<link rel="canonical" href="https://astroleck.com/capclash/">
+<link rel="alternate" hreflang="en" href="https://astroleck.com/capclash/?lang=en">
+<link rel="alternate" hreflang="nl" href="https://astroleck.com/capclash/?lang=nl">
+<link rel="alternate" hreflang="x-default" href="https://astroleck.com/capclash/">
+<link rel="icon" href="/capclash/assets/icon-64.png?v=2" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="/capclash/assets/icon-180.png?v=2">
+<meta property="og:type" content="website">
 <meta property="og:title" content="Cap Clash">
 <meta property="og:description" content="Flick caps. Beat your friends. A party game for iPhone and iPad.">
-<meta property="og:image" content="https://astroleck.com/capclash/assets/icon-512.png">
+<meta property="og:image" content="https://astroleck.com/capclash/assets/home/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:url" content="https://astroleck.com/capclash/">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/capclash/assets/fonts/barlow-condensed-800-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/capclash/assets/site.css?v=4">
-<style>
-/* ---------- Hero: the main menu logo ---------- */
-
-.hero { padding: 28px 0 0; text-align: center; }
-
-.emblem-bob {
-  width: 116px;
-  height: 116px;
-  margin: 0 auto 6px;
-  filter: drop-shadow(0 0 26px rgba(245, 163, 0, 0.6));
-  animation: emblem-in 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) both, bob 2.86s ease-in-out 0.6s infinite alternate;
-}
-.emblem-bob img { width: 100%; height: 100%; display: block; animation: spin 12s linear infinite; }
-@keyframes emblem-in { from { transform: scale(0.2); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-@keyframes bob { from { translate: 0 -7px; } to { translate: 0 7px; } }
-@keyframes spin { to { transform: rotate(360deg); } }
-
-.wordmark {
-  display: flex;
-  justify-content: center;
-  margin: 0;
-  font-size: clamp(68px, 15vw, 150px);
-  line-height: 0.95;
-  letter-spacing: 0.005em;
-  filter: drop-shadow(0.03em 0.04em 0 rgba(0, 0, 0, 0.55));
-}
-.wordmark span {
-  display: inline-block;
-  animation: wave 0.9s ease-in-out calc(350ms + var(--i) * 65ms) both;
-}
-.wordmark .gap { width: 0.2em; }
-@keyframes wave {
-  0% { transform: translateY(0.25em); opacity: 0; }
-  45% { transform: translateY(-0.08em); opacity: 1; }
-  100% { transform: translateY(0); opacity: 1; }
-}
-
-.tagline {
-  margin: 14px 0 0;
-  font-size: clamp(22px, 3.6vw, 30px);
-  font-weight: 900;
-  line-height: 1.2;
-}
-.lead {
-  max-width: 34em;
-  margin: 12px auto 0;
-  color: var(--soft);
-  font-size: 18px;
-}
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 28px;
-}
-.store-note { margin: 16px 0 0; color: var(--faint); font-size: 15px; }
-
-/* ---------- The mat you can play on ---------- */
-
-.table { margin-top: 36px; }
-.mat-wrap {
-  position: relative;
-  padding: 10px;
-}
-/* The team glows at each end, like around the board in the game. */
-.mat-wrap::before {
-  content: "";
-  position: absolute;
-  inset: -30px -10px;
-  z-index: -1;
-  background:
-    radial-gradient(closest-side at 4% 50%, rgba(245, 163, 0, 0.35), transparent),
-    radial-gradient(closest-side at 96% 50%, rgba(255, 62, 165, 0.3), transparent);
-  filter: blur(10px);
-}
-#mat {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-  cursor: grab;
-  touch-action: pan-y pinch-zoom;
-  -webkit-user-select: none;
-  user-select: none;
-  -webkit-tap-highlight-color: transparent;
-  filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.45));
-  border-radius: 22px;
-}
-#mat.aiming { cursor: grabbing; }
-#mat:focus { outline: none; }
-#mat:focus-visible { outline: 3px solid var(--sun); outline-offset: 6px; }
-#mat text { font-family: var(--rounded); font-weight: 900; }
-#mat .num { font-size: 40px; fill: #13756D; fill-opacity: 0.9; text-anchor: middle; dominant-baseline: central; }
-#mat .boss-text { font-size: 19px; fill: #fff; text-anchor: middle; dominant-baseline: central; letter-spacing: 1px; }
-#mat .badge-cap { font-family: var(--brand); font-weight: 800; font-size: 13px; fill: var(--sun); text-anchor: middle; }
-#mat .badge-clash { font-family: var(--brand); font-weight: 800; font-size: 8px; fill: var(--sun); text-anchor: middle; }
-#mat .appear { transform-box: fill-box; transform-origin: center; animation: cap-in 0.35s cubic-bezier(0.3, 1.6, 0.5, 1) both; }
-#mat .leaving { transition: opacity 0.4s ease; opacity: 0; }
-@keyframes cap-in { from { transform: scale(0); } to { transform: scale(1); } }
-
-#mat .pop {
-  font-size: 34px;
-  text-anchor: middle;
-  paint-order: stroke;
-  stroke-width: 7px;
-  stroke-linejoin: round;
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: pop 1.3s ease-out forwards;
-}
-#mat .pop-score { fill: var(--sun); stroke: var(--ink); }
-#mat .pop-boss { fill: #fff; stroke: var(--red); font-size: 40px; }
-@keyframes pop {
-  0% { opacity: 0; transform: translateY(10px) scale(0.5); }
-  14% { opacity: 1; transform: translateY(0) scale(1.15); }
-  28% { transform: translateY(0) scale(1); }
-  70% { opacity: 1; }
-  100% { opacity: 0; transform: translateY(-34px) scale(1); }
-}
-
-.mat-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-top: 10px;
-  padding: 0 10px;
-}
-.mat-bar p { margin: 0; }
-.mat-hint { color: var(--soft); font-size: 16px; }
-.mat-score {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex: none;
-  color: var(--faint);
-  font-size: 15px;
-  font-weight: 800;
-}
-.mat-score b {
-  display: grid;
-  place-items: center;
-  min-width: 46px;
-  height: 46px;
-  padding: 0 8px;
-  border-radius: 999px;
-  background: var(--gold-grad);
-  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.45), 0 4px 14px rgba(245, 163, 0, 0.4);
-  color: var(--ink);
-  font-size: 22px;
-  font-weight: 900;
-}
-.mat-score b.bump { animation: bump 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); }
-@keyframes bump { 50% { transform: scale(1.25); } }
-
-/* ---------- How to play (HowToPlayView) ---------- */
-
-.how { margin-top: 104px; }
-.section-title { font-size: clamp(34px, 5vw, 46px); text-align: center; }
-.rules {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-  margin: 36px 0 0;
-  padding: 0;
-  list-style: none;
-}
-@media (max-width: 760px) { .rules { grid-template-columns: 1fr; gap: 12px; } }
-.rule {
-  display: grid;
-  grid-template-columns: 104px 1fr;
-  align-items: center;
-  gap: 18px;
-  padding: 12px 18px 12px 12px;
-  border-radius: 24px;
-  background: var(--glass);
-  box-shadow: inset 0 0 0 1px var(--glass-line);
-}
-.rule img,
-.rule .chip-big {
-  display: block;
-  width: 104px;
-  max-height: 150px;
-  object-fit: cover;
-  border-radius: 16px;
-}
-.rule .chip-big {
-  height: 104px;
-  display: grid;
-  place-items: center;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--c) 95%, transparent), color-mix(in srgb, var(--c) 70%, transparent));
-}
-.rule .chip-big svg { width: 50px; height: 50px; }
-.rule h3 {
-  margin: 0 0 4px;
-  font-size: 19px;
-  font-weight: 900;
-  line-height: 1.25;
-  color: var(--tint);
-}
-.rule p { margin: 0; color: var(--soft); font-size: 16px; line-height: 1.5; }
-@media (min-width: 761px) {
-  .rule:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 7px); }
-}
-
-/* ---------- One phone or several (the menu's device tiles) ---------- */
-
-.phones {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: center;
-  gap: 48px;
-  margin-top: 104px;
-}
-@media (max-width: 760px) { .phones { grid-template-columns: 1fr; gap: 28px; } }
-.tiles { display: flex; gap: 16px; justify-content: center; }
-.tile {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  width: 172px;
-  height: 148px;
-  border-radius: 30px;
-  font-size: 23px;
-  font-weight: 900;
-  line-height: 1.1;
-  text-align: center;
-  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.5);
-}
-@media (max-width: 400px) { .tile { width: calc(50% - 8px); height: 136px; font-size: 21px; } }
-.tile-gold { color: var(--ink); background: var(--gold-grad); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.5), 0 8px 26px rgba(245, 163, 0, 0.45); }
-.tile-purple { color: #fff; background: linear-gradient(180deg, #B88CFF, #7340D9); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.5), 0 8px 26px rgba(115, 64, 217, 0.5); }
-.tile-cyan { color: #fff; background: linear-gradient(180deg, var(--cyan), #1473BF); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.5), 0 8px 26px rgba(20, 115, 191, 0.5); }
-.tile svg { height: 56px; width: auto; }
-.phones-copy .display { font-size: clamp(30px, 4.4vw, 40px); }
-.phones-copy p { max-width: 34em; margin: 14px 0 0; color: var(--soft); }
-.phones-copy .phones-cta { margin-top: 24px; }
-@media (max-width: 760px) { .phones-copy { text-align: center; } .phones-copy p { margin-inline: auto; } }
-
-/* ---------- Help ---------- */
-
-.help {
-  margin-top: 104px;
-  padding: 44px 24px;
-  border-radius: 32px;
-  background:
-    radial-gradient(420px 220px at 50% 0%, rgba(245, 163, 0, 0.14), transparent 70%),
-    var(--glass);
-  box-shadow: inset 0 0 0 1px var(--glass-line);
-  text-align: center;
-}
-.help .display { font-size: clamp(30px, 4.4vw, 40px); }
-.help > p { margin: 10px auto 0; max-width: 34em; color: var(--soft); }
-.help .hero-actions { margin-top: 24px; }
-.help .mail { margin-top: 20px; color: var(--faint); font-size: 15px; }
-.help .mail a { color: var(--sun); font-weight: 800; }
-</style>
+<link rel="stylesheet" href="/capclash/assets/site.css?v=6">
+<link rel="stylesheet" href="/capclash/assets/home/home.css?v=2">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"MobileApplication","name":"Cap Clash","operatingSystem":"iOS 26.0 or later","applicationCategory":"GameApplication","description":"A party game for iPhone and iPad. Flick bottle caps into the other team's fields.","url":"https://astroleck.com/capclash/","installUrl":"https://apps.apple.com/app/cap-clash/id6829208121","image":"https://astroleck.com/capclash/assets/icon-512.png","inLanguage":["en","nl"],"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}
+</script>
+<script src="/capclash/assets/lang.js?v=1"></script>
 </head>
-<body>
-<div class="wrap">
+<body class="home">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-down" viewBox="0 0 256 256"><path d="M216.49,104.49l-80,80a12,12,0,0,1-17,0l-80-80a12,12,0,0,1,17-17L128,159l71.51-71.52a12,12,0,0,1,17,17Z"/></symbol></svg>
+<a class="skip" href="#how" data-nl="Naar de uitleg">Skip to the rules</a>
+<button type="button" class="lang" data-lang-switch aria-label="Nederlands"><span>NL</span></button>
 
-  <header class="topbar">
-    <a class="brand" href="/capclash/" aria-label="Cap Clash home">
-      <img src="/capclash/assets/cap-emblem.svg" alt="" width="34" height="34">
-      <span class="brand-text"><span>CAP CLASH</span></span>
-    </a>
-    <nav aria-label="Cap Clash">
-      <a href="/capclash/support.html">Support</a>
-      <a href="/capclash/feedback.html">Feedback</a>
-      <a href="/capclash/contact.html">Contact</a>
-    </nav>
-  </header>
+<main>
+  <section class="hero">
+    <div class="copy">
+      <h1 class="wordmark"><span>CAP CLASH</span></h1>
+      <p class="tagline" data-nl="Swipe doppen. Versla je vrienden.">Flick caps. Beat your friends.</p>
+      <a class="btn btn-gold" href="https://apps.apple.com/app/cap-clash/id6829208121" data-nl="Download in de App Store">Download on the App Store</a>
+    </div>
+    <div class="show">
+      <div class="phone"><video autoplay muted loop playsinline poster="/capclash/assets/home/simple/game.webp" src="/capclash/assets/home/simple/game.mp4" width="640" height="1392" aria-label="A game of Cap Clash: caps slide into the fields and the points are counted" data-aria-nl="Een spel Cap Clash: doppen glijden in de velden en de punten worden geteld"></video></div>
+      <img class="art bottle" src="/capclash/assets/home/simple/bottle.webp" alt="" width="260" height="841">
+      <img class="art cap-a" src="/capclash/assets/home/simple/cap-vuurbal.webp" alt="" width="300" height="274">
+      <img class="art cap-b" src="/capclash/assets/home/simple/cap-watermeloen.webp" alt="" width="300" height="222">
+      <img class="art cap-c" src="/capclash/assets/home/simple/cap-voetbal.webp" alt="" width="300" height="274">
+    </div>
+  </section>
 
-  <main>
-    <section class="hero">
-      <div class="emblem-bob"><img src="/capclash/assets/cap-emblem.svg" alt="" width="116" height="116"></div>
-      <h1 class="wordmark" aria-label="Cap Clash">
-        <span aria-hidden="true" style="--i:0">C</span><span aria-hidden="true" style="--i:1">A</span><span aria-hidden="true" style="--i:2">P</span><span aria-hidden="true" class="gap" style="--i:3"></span><span aria-hidden="true" style="--i:4">C</span><span aria-hidden="true" style="--i:5">L</span><span aria-hidden="true" style="--i:6">A</span><span aria-hidden="true" style="--i:7">S</span><span aria-hidden="true" style="--i:8">H</span>
-      </h1>
-      <p class="tagline">Flick caps. Beat your friends.</p>
-      <p class="lead">A party game for the table. Two teams flick bottle caps across the mat onto each other's fields, and the first to 20 wins. Play on one phone, take on the bot, or lay up to four phones together.</p>
-      <div class="hero-actions">
-        <a class="btn btn-gold" href="https://apps.apple.com/app/cap-clash/id6829208121">Download on the App Store</a>
-        <a class="btn btn-glass" href="#how">How to play</a>
+  <section class="how" id="how" aria-labelledby="how-title">
+    <h2 id="how-title" data-nl="Zo speel je">How to play</h2>
+    <div class="board">
+      <div class="mat" aria-hidden="true">
+        <img src="/capclash/assets/home/simple/mat.webp" alt="" width="440" height="1319" loading="lazy" decoding="async">
+        <i class="path"></i><i class="touch"></i>
+        <img class="mine" src="/capclash/assets/home/caps/vuurbal.webp" alt="" width="96" height="96" loading="lazy">
+        <b class="plus">+3</b>
       </div>
-      <p class="store-note">Free for iPhone and iPad.</p>
-    </section>
-
-    <section class="table" aria-label="Try the mat">
-      <div class="mat-wrap">
-        <svg id="mat" viewBox="0 0 1000 340" tabindex="0" aria-describedby="mat-hint">
-          <title>A Cap Clash mat you can flick caps on</title>
-          <defs>
-            <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse">
-              <circle cx="7" cy="7" r="1.6" fill="#3E2E7C"/>
-            </pattern>
-            <pattern id="stripes" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-              <rect width="6" height="16" fill="#fff" fill-opacity=".13"/>
-            </pattern>
-            <pattern id="boss-stripes" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-              <rect width="12" height="12" fill="#E0414A"/>
-              <rect width="5" height="12" fill="#F07B80"/>
-            </pattern>
-            <clipPath id="mat-clip"><rect x="6" y="6" width="988" height="328" rx="20"/></clipPath>
-            <linearGradient id="g-gold" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#F8BA40"/><stop offset="1" stop-color="#F5A300"/>
-            </linearGradient>
-            <linearGradient id="g-pink" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#FF7AC2"/><stop offset="1" stop-color="#FF3EA5"/>
-            </linearGradient>
-            <symbol id="star" viewBox="-17 -17 34 34">
-              <polygon stroke-linejoin="round" points="0,-16 4.35,-4.99 16.17,-4.25 7.04,3.29 9.99,14.75 0,8.4 -9.99,14.75 -7.04,3.29 -16.17,-4.25 -4.35,-4.99"/>
-            </symbol>
-            <polygon id="crown" points="50,0 44.5,6.71 47.78,14.74 40.54,19.52 41.31,28.17 32.99,30.61 31.17,39.09 22.5,38.97 18.27,46.54 10.01,43.87 3.74,49.86 -3.36,44.87 -11.13,48.75 -16.44,41.89 -25,43.3 -28.06,35.18 -36.65,34.01 -37.18,25.35 -45.05,21.69 -43,13.26 -49.44,7.45 -45,0 -49.44,-7.45 -43,-13.26 -45.05,-21.69 -37.18,-25.35 -36.65,-34.01 -28.06,-35.18 -25,-43.3 -16.44,-41.89 -11.13,-48.75 -3.36,-44.87 3.74,-49.86 10.01,-43.87 18.27,-46.54 22.5,-38.97 31.17,-39.09 32.99,-30.61 41.31,-28.17 40.54,-19.52 47.78,-14.74 44.5,-6.71"/>
-            <symbol id="cap-gold" viewBox="-50 -50 100 100">
-              <use href="#crown" fill="url(#g-gold)"/>
-              <circle r="36" fill="none" stroke="#000" stroke-opacity=".2" stroke-width="5"/>
-              <use href="#star" x="-19" y="-19" width="38" height="38" fill="#0A1217" fill-opacity=".85" stroke="#0A1217" stroke-opacity=".85" stroke-width="3"/>
-              <ellipse cx="-16" cy="-24" rx="17" ry="7" fill="#fff" fill-opacity=".38" transform="rotate(-30 -16 -24)"/>
-            </symbol>
-            <symbol id="cap-pink" viewBox="-50 -50 100 100">
-              <use href="#crown" fill="url(#g-pink)"/>
-              <circle r="36" fill="none" stroke="#000" stroke-opacity=".2" stroke-width="5"/>
-              <use href="#star" x="-19" y="-19" width="38" height="38" fill="#fff" fill-opacity=".9" stroke="#fff" stroke-opacity=".9" stroke-width="3"/>
-              <ellipse cx="-16" cy="-24" rx="17" ry="7" fill="#fff" fill-opacity=".38" transform="rotate(-30 -16 -24)"/>
-            </symbol>
-          </defs>
-
-          <g clip-path="url(#mat-clip)">
-            <rect x="6" y="6" width="988" height="328" fill="#2A1C5C"/>
-            <rect x="6" y="6" width="988" height="328" fill="url(#dots)"/>
-
-            <!-- Corners: gold team on the left, pink team on the right. -->
-            <polygon points="6,6 52,6 6,52" fill="#F5A300"/>
-            <polygon points="6,334 52,334 6,288" fill="#F5A300"/>
-            <polygon points="994,6 948,6 994,52" fill="#FF3EA5"/>
-            <polygon points="994,334 948,334 994,288" fill="#FF3EA5"/>
-
-            <!-- BOSS fields between the posts at each end. -->
-            <rect x="19" y="116" width="56" height="108" fill="url(#boss-stripes)"/>
-            <text class="boss-text" x="47" y="170" transform="rotate(90 47 170)">BOSS</text>
-            <rect x="925" y="116" width="56" height="108" fill="url(#boss-stripes)"/>
-            <text class="boss-text" x="953" y="170" transform="rotate(-90 953 170)">BOSS</text>
-
-            <!-- One figure in three layers per team. -->
-            <g fill="#2CC5B4">
-              <g id="ff-us">
-                <polygon data-score="3" points="85,170 190.2,125.8 190.2,214.2"/>
-                <polygon data-score="2" points="200.1,121.6 293.9,82.3 293.9,257.7 200.1,218.4"/>
-                <polygon data-score="1" points="305.4,77.4 417.2,30.4 486.3,170 417.2,309.6 305.4,262.6"/>
-              </g>
-              <g id="ff-them">
-                <polygon data-score="3" points="915,170 809.8,125.8 809.8,214.2"/>
-                <polygon data-score="2" points="799.9,121.6 706.1,82.3 706.1,257.7 799.9,218.4"/>
-                <polygon data-score="1" points="694.6,77.4 582.8,30.4 513.7,170 582.8,309.6 694.6,262.6"/>
-              </g>
-            </g>
-            <use href="#ff-us" fill="url(#stripes)"/>
-            <use href="#ff-them" fill="url(#stripes)"/>
-            <text class="num" x="157.3" y="170" transform="rotate(90 157.3 170)">3</text>
-            <text class="num" x="247.8" y="170" transform="rotate(90 247.8 170)">2</text>
-            <text class="num" x="374.5" y="170" transform="rotate(90 374.5 170)">1</text>
-            <text class="num" x="842.7" y="170" transform="rotate(-90 842.7 170)">3</text>
-            <text class="num" x="752.2" y="170" transform="rotate(-90 752.2 170)">2</text>
-            <text class="num" x="625.5" y="170" transform="rotate(-90 625.5 170)">1</text>
-
-            <!-- Posts -->
-            <g>
-              <circle cx="55.4" cy="122.3" r="20" fill="#1FB5D6" stroke="#fff" stroke-width="2.5"/>
-              <circle cx="55.4" cy="122.3" r="13" fill="#137C99"/>
-              <use href="#star" x="45.4" y="112.3" width="20" height="20" fill="#FFCC3D"/>
-              <circle cx="55.4" cy="217.7" r="20" fill="#1FB5D6" stroke="#fff" stroke-width="2.5"/>
-              <circle cx="55.4" cy="217.7" r="13" fill="#137C99"/>
-              <use href="#star" x="45.4" y="207.7" width="20" height="20" fill="#FFCC3D"/>
-              <circle cx="944.6" cy="122.3" r="20" fill="#1FB5D6" stroke="#fff" stroke-width="2.5"/>
-              <circle cx="944.6" cy="122.3" r="13" fill="#137C99"/>
-              <use href="#star" x="934.6" y="112.3" width="20" height="20" fill="#FFCC3D"/>
-              <circle cx="944.6" cy="217.7" r="20" fill="#1FB5D6" stroke="#fff" stroke-width="2.5"/>
-              <circle cx="944.6" cy="217.7" r="13" fill="#137C99"/>
-              <use href="#star" x="934.6" y="207.7" width="20" height="20" fill="#FFCC3D"/>
-            </g>
-
-            <!-- CAP CLASH badges on the side rails. -->
-            <g>
-              <circle cx="500" cy="46.6" r="21" fill="#0A1217" stroke="#F5A300" stroke-width="2.5"/>
-              <text class="badge-cap" x="500" y="47">CAP</text>
-              <text class="badge-clash" x="500" y="56">CLASH</text>
-              <circle cx="500" cy="293.4" r="21" fill="#0A1217" stroke="#F5A300" stroke-width="2.5"/>
-              <text class="badge-cap" x="500" y="293.8">CAP</text>
-              <text class="badge-clash" x="500" y="302.8">CLASH</text>
-            </g>
-
-            <g id="caps"></g>
-            <line id="aim" x1="0" y1="0" x2="0" y2="0" stroke="#fff" stroke-opacity=".85" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 9" visibility="hidden"/>
-            <g id="pops"></g>
-          </g>
-          <rect x="9" y="9" width="982" height="322" rx="18" fill="none" stroke="#8B6CFF" stroke-width="6"/>
-        </svg>
-      </div>
-      <div class="mat-bar">
-        <p class="mat-hint" id="mat-hint">Your turn: drag forward anywhere on the mat to flick the gold cap.</p>
-        <p class="mat-score">Score <b id="mat-score">0</b></p>
-      </div>
-      <p class="sr-only" id="mat-live" aria-live="polite"></p>
-    </section>
-
-    <section class="how" id="how" aria-labelledby="how-title">
-      <h2 class="display section-title" id="how-title">How to play</h2>
-      <ul class="rules">
-        <li class="rule" style="--tint:#6DCFE4">
-          <img src="/capclash/assets/howto/teams.jpg" alt="" width="360" height="782" loading="lazy">
-          <div><h3>Two teams</h3><p>Two teams of two, one at each end. Your side has your team's colour.</p></div>
-        </li>
-        <li class="rule" style="--tint:#A49BF6">
-          <img src="/capclash/assets/howto/start.jpg" alt="" width="360" height="782" loading="lazy">
-          <div><h3>Who goes first?</h3><p>Tap the corner that starts. The order stays the same all game.</p></div>
-        </li>
-        <li class="rule" style="--tint:#F8C359">
-          <img src="/capclash/assets/howto/shoot.jpg" alt="" width="360" height="656" loading="lazy">
-          <div><h3>Shooting</h3><p>Swipe quickly from your cap, or push forward slowly like a pool cue; the line shows where it goes.</p></div>
-        </li>
-        <li class="rule" style="--tint:#6DD1B3">
-          <img src="/capclash/assets/howto/move.jpg" alt="" width="360" height="428" loading="lazy">
-          <div><h3>Moving your cap</h3><p>Hold your cap, then drag it within your corner.</p></div>
-        </li>
-        <li class="rule" style="--tint:#FCA46A">
-          <img src="/capclash/assets/howto/score.jpg" alt="" width="360" height="782" loading="lazy">
-          <div><h3>Scoring</h3><p>Caps on the other team's fields score 1, 2 or 3. Your score shows at your end.</p></div>
-        </li>
-        <li class="rule" style="--tint:#F8C359">
-          <span class="chip-big" style="--c:#F5A300" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="#fff"><path d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V17h3v3H8v-3h3v-2.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V5h3V3Zm0 4H6v1a2 2 0 0 0 1 1.7V7Zm10 0v2.7A2 2 0 0 0 18 8V7h-1Z"/></svg>
-          </span>
-          <div><h3>First to 20</h3><p>Reach 20 first, then choose: finish the game, or open a new bottle and play on to 40, then a final to 60. Only a game played out pays Crowns.</p></div>
-        </li>
-        <li class="rule" style="--tint:#ED5D66">
-          <img src="/capclash/assets/howto/boss.jpg" alt="" width="360" height="307" loading="lazy">
-          <div><h3>BOSS HIT!</h3><p>Land a cap on the BOSS field between the other team's posts: that team loses 5 points (never below 0).</p></div>
-        </li>
-        <li class="rule" style="--tint:#EF8BCE">
-          <img src="/capclash/assets/howto/joker.jpg" alt="" width="360" height="335" loading="lazy">
-          <div><h3>Joker</h3><p>After a round: tap your Joker card on the table. Once per team per game.</p></div>
-        </li>
-        <li class="rule" style="--tint:#6DCFE4">
-          <span class="chip-big" style="--c:#1FB5D6" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="#fff"><path d="M13.5 2 5 13.5h6L9.5 22 19 10h-6.2L13.5 2Z"/></svg>
-          </span>
-          <div><h3>Power-ups</h3><p>A team 6 points or more behind gets a power-up on the table: Sweep, Aim, Dodge or Throw. Tap it before your shot.</p></div>
-        </li>
-        <li class="rule" style="--tint:#FCA46A">
-          <span class="chip-big" style="--c:#FA731A" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="#fff"><path d="M12.4 1.6c.9 3.9-1.2 5.9-3 7.9C8 11.1 6.5 12.8 6.5 15.6a5.5 5.5 0 0 0 11 0c0-2.6-1.2-4.6-2.6-5.9.2 1.8-.5 3.2-1.8 3.7.6-4.1-.1-8.6-.7-11.8Z"/></svg>
-          </span>
-          <div><h3>ALL IN!</h3><p>Three rounds in a row without a cap in a field.</p></div>
-        </li>
-        <li class="rule" style="--tint:#F8C359">
-          <span class="chip-big" style="--c:#F5A300" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="#fff"><path d="M2.5 13a5.5 5.5 0 0 1 5.5-5.5h13a1 1 0 0 1 1 1V11a1 1 0 0 1-1 1h-7.7A5.5 5.5 0 1 1 2.5 13Zm5.5 2.3a2.3 2.3 0 1 0 0-4.6 2.3 2.3 0 0 0 0 4.6ZM14 3.5a1.2 1.2 0 0 1 1.2 1.2v1.8h-2.4V4.7A1.2 1.2 0 0 1 14 3.5Z"/></svg>
-          </span>
-          <div><h3>REFEREE ROUND!</h3><p>A cap stops on the CAP CLASH logo.</p></div>
-        </li>
-        <li class="rule" style="--tint:#6DCFE4">
-          <span class="chip-big" style="--c:#1FB5D6" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
-          </span>
-          <div><h3>Knocked away?</h3><p>One shot per cap in your corner. None left? Skip your turn.</p></div>
-        </li>
-        <li class="rule" style="--tint:#A483E7">
-          <img src="/capclash/assets/howto/chaos.jpg" alt="" width="360" height="638" loading="lazy">
-          <div><h3>Chaos mode</h3><p>Table trouble every round: spills, a cat, holes in the mat, wind and more. What it leaves stays a few rounds.</p></div>
-        </li>
+      <ul class="notes">
+        <li style="--y:5.2%"><span data-nl="BOSS: zij verliezen 5">BOSS: they lose 5</span></li>
+        <li style="--y:15.6%"><span data-nl="3 punten">3 points</span></li>
+        <li style="--y:25.2%"><span data-nl="2 punten">2 points</span></li>
+        <li style="--y:38.6%"><span data-nl="1 punt">1 point</span></li>
+        <li class="is-theirs" style="--y:70%"><span data-nl="Hier scoort het andere team">The other team scores here</span></li>
+        <li class="is-start" style="--y:96.6%"><span data-nl="Swipe je dop vanaf hier">Swipe your cap from here</span></li>
       </ul>
-    </section>
+    </div>
+    <p class="goal"><img src="/capclash/assets/home/art/plate1.webp" alt="" width="96" height="96" loading="lazy"><span data-nl="Speel om de beurt. Wie eerst 15 punten heeft, wint.">Take turns. First to 15 points wins.</span></p>
+  </section>
 
-    <section class="phones" aria-labelledby="bot-title">
-      <div class="tiles" aria-hidden="true">
-        <div class="tile tile-purple">
-          <svg viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="7.5" r="4.2"/><path d="M4 20.5c0-4.2 3.6-7 8-7s8 2.8 8 7a.9.9 0 0 1-.9.9H4.9a.9.9 0 0 1-.9-.9Z"/></svg>
-          <span>1 Player</span>
-        </div>
-      </div>
-      <div class="phones-copy">
-        <h2 class="display" id="bot-title">Nobody around? Beat the bot</h2>
-        <p>Play a whole game on your own against the bot. Your first game sets your Rank; every win lifts it, and the bot gets sharper as you climb.</p>
-        <p>Leave it for more than a day and a half and your Rank slowly drops, so come back for your daily game.</p>
-      </div>
-    </section>
+  <section class="ways" aria-labelledby="ways-title">
+    <h2 id="ways-title" data-nl="Met wie speel je?">Who do you play with?</h2>
+    <div class="cards">
+      <article class="card-way way-one">
+        <div class="pic"><div class="phone"><img src="/capclash/assets/home/simple/one-phone.webp" alt="" width="640" height="1391" loading="lazy" decoding="async"></div></div>
+        <h3 data-nl="Samen op één gsm">Together on one phone</h3>
+        <p data-nl="Leg hem in het midden van de tafel en speel in twee teams.">Put it in the middle of the table and play in two teams.</p>
+      </article>
+      <article class="card-way way-quad">
+        <div class="pic"><div class="quad"><div class="phone q2"><img src="/capclash/assets/home/screens/quad2.webp" alt="" width="560" height="1218" loading="lazy" decoding="async"></div><div class="phone q3"><img src="/capclash/assets/home/screens/quad3.webp" alt="" width="560" height="1218" loading="lazy" decoding="async"></div><div class="phone q0"><img src="/capclash/assets/home/screens/quad0.webp" alt="" width="560" height="1218" loading="lazy" decoding="async"></div><div class="phone q1"><img src="/capclash/assets/home/screens/quad1.webp" alt="" width="560" height="1218" loading="lazy" decoding="async"></div></div></div>
+        <h3 data-nl="Op 2, 3 of 4 gsm's">On 2, 3 or 4 phones</h3>
+        <p data-nl="Leg ze tegen elkaar en ze worden één grote mat. Alleen wie host, heeft de Party Pass nodig.">Lay them side by side and they become one big mat. Only the host needs the Party Pass.</p>
+      </article>
+      <article class="card-way way-online">
+        <div class="pic"><div class="phone"><img src="/capclash/assets/home/screens/online_vs_en.webp" data-src-nl="/capclash/assets/home/screens/online_vs_nl.webp" alt="" width="720" height="1565" loading="lazy" decoding="async"></div></div>
+        <h3 data-nl="Online of tegen de bot">Online or against the bot</h3>
+        <p data-nl="Stuur je vrienden een code, speel ranked, of oefen in je eentje.">Send your friends a code, play ranked, or practise on your own.</p>
+      </article>
+    </div>
+  </section>
 
-    <section class="phones" aria-labelledby="phones-title">
-      <div class="tiles" aria-hidden="true">
-        <div class="tile tile-gold">
-          <svg viewBox="0 0 30 52" fill="none" stroke="#0A1217" stroke-width="3.5"><rect x="2" y="2" width="26" height="48" rx="6"/><path d="M12 7.5h6" stroke-linecap="round"/></svg>
-          <span>1 Phone</span>
-        </div>
-        <div class="tile tile-cyan">
-          <svg viewBox="-2 -2 128 86" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="1.5">
-            <rect x="0" y="0" width="20" height="40" rx="4"/><rect x="0" y="42" width="20" height="40" rx="4"/>
-            <rect x="4.5" y="7" width="11" height="68" rx="2" fill="#fff" fill-opacity=".45" stroke="none"/>
-            <rect x="31" y="10" width="40" height="20" rx="4"/><rect x="30" y="32" width="20" height="40" rx="4"/><rect x="52" y="32" width="20" height="40" rx="4"/>
-            <rect x="37" y="14.6" width="28" height="52.7" rx="2" fill="#fff" fill-opacity=".45" stroke="none"/>
-            <rect x="82" y="0" width="20" height="40" rx="4"/><rect x="104" y="0" width="20" height="40" rx="4"/><rect x="82" y="42" width="20" height="40" rx="4"/><rect x="104" y="42" width="20" height="40" rx="4"/>
-            <rect x="89" y="7" width="28" height="68" rx="2" fill="#fff" fill-opacity=".45" stroke="none"/>
-          </svg>
-          <span>2, 3 or 4</span>
-        </div>
-      </div>
-      <div class="phones-copy">
-        <h2 class="display" id="phones-title">One phone or the whole table</h2>
-        <p>Pass one phone around, or lay 2, 3 or 4 phones together: bottom to bottom, each top edge toward its own team. The mat runs across all the screens, and the lobby shows the host where each phone goes.</p>
-        <p>Playing on one phone stays free. With the Party Pass you host games on 2, 3 or 4 phones, and anyone who joins plays free.</p>
-        <p class="phones-cta"><a class="btn btn-gold" href="https://apps.apple.com/app/cap-clash/id6829208121">Download on the App Store</a></p>
-      </div>
-    </section>
+  <section class="chaos" aria-labelledby="chaos-title">
+    <h2 id="chaos-title" data-nl="Te makkelijk? Speel Chaos.">Too easy? Play Chaos.</h2>
+    <p class="sub" data-nl="Elke ronde gebeurt er iets anders op tafel.">Every round, something else happens on the table.</p>
+    <ul class="strip" tabindex="0" aria-label="Chaos rounds" data-aria-nl="Chaosrondes">
+        <li>
+          <div class="phone"><video muted loop playsinline preload="none" poster="/capclash/assets/home/clips/cat.webp" src="/capclash/assets/home/clips/cat.mp4" width="520" height="1130" aria-label="Cat on the Table" data-aria-nl="Kat op tafel"></video></div>
+          <h3 data-nl="Kat op tafel">Cat on the Table</h3>
+          <p data-nl="Ze wandelt over de mat, en doppen kaatsen op haar af.">She strolls across the mat, and caps bounce off her.</p>
+        </li>
+        <li>
+          <div class="phone"><video muted loop playsinline preload="none" poster="/capclash/assets/home/clips/dark.webp" src="/capclash/assets/home/clips/dark.mp4" width="520" height="1130" aria-label="Spotlight" data-aria-nl="Spotlight"></video></div>
+          <h3 data-nl="Spotlight">Spotlight</h3>
+          <p data-nl="De lichten zijn uit. Eén spotlight volgt de dop.">The lights are out. One spotlight follows the cap.</p>
+        </li>
+        <li>
+          <div class="phone"><video muted loop playsinline preload="none" poster="/capclash/assets/home/clips/dog.webp" src="/capclash/assets/home/clips/dog.mp4" width="520" height="1130" aria-label="Dog at the Table" data-aria-nl="Hond aan tafel"></video></div>
+          <h3 data-nl="Hond aan tafel">Dog at the Table</h3>
+          <p data-nl="Raak je de teckel, dan gaat hij je dop halen.">Hit the dachshund and it fetches your cap.</p>
+        </li>
+        <li>
+          <div class="phone"><video muted loop playsinline preload="none" poster="/capclash/assets/home/clips/pizza.webp" src="/capclash/assets/home/clips/pizza.mp4" width="520" height="1130" aria-label="Pizza Box" data-aria-nl="Pizzadoos"></video></div>
+          <h3 data-nl="Pizzadoos">Pizza Box</h3>
+          <p data-nl="Er glijden stukken over de mat. Schiet ze weg.">Slices slide across the mat. Knock them away.</p>
+        </li>
+        <li>
+          <div class="phone"><video muted loop playsinline preload="none" poster="/capclash/assets/home/clips/water.webp" src="/capclash/assets/home/clips/water.mp4" width="520" height="1130" aria-label="Spilled Water" data-aria-nl="Omgevallen glas water"></video></div>
+          <h3 data-nl="Omgevallen glas water">Spilled Water</h3>
+          <p data-nl="De plas wordt steeds groter en remt doppen af.">The puddle keeps growing and slows caps down.</p>
+        </li>
+        <li>
+          <div class="phone"><video muted loop playsinline preload="none" poster="/capclash/assets/home/clips/holes.webp" src="/capclash/assets/home/clips/holes.mp4" width="520" height="1130" aria-label="Holes in the Mat" data-aria-nl="Gaten in de mat"></video></div>
+          <h3 data-nl="Gaten in de mat">Holes in the Mat</h3>
+          <p data-nl="Een dop die erin rolt, is weg.">A cap that rolls into one is gone.</p>
+        </li>
+    </ul>
+  </section>
 
-    <section class="help" aria-labelledby="help-title">
-      <h2 class="display" id="help-title">Need a hand?</h2>
-      <p>Stuck, found a bug or have an idea for a skin? Get help or send feedback, no account needed.</p>
-      <div class="hero-actions">
-        <a class="btn btn-gold" href="/capclash/feedback.html">Send feedback</a>
-        <a class="btn btn-glass" href="/capclash/support.html">Support</a>
-        <a class="btn btn-glass" href="/capclash/privacy.html">Privacy policy</a>
-      </div>
-      <p class="mail">Or e-mail <a href="mailto:victor@deleeck.be">victor@deleeck.be</a></p>
-    </section>
-  </main>
+  <section class="faq" aria-labelledby="faq-title">
+    <h2 id="faq-title" data-nl="Goed om te weten">Good to know</h2>
+    <div class="answers">
+        <details>
+          <summary><span data-nl="Is Cap Clash gratis?">Is Cap Clash free?</span><svg aria-hidden="true"><use href="#i-down"/></svg></summary>
+          <p data-nl="Ja. Je downloadt het gratis en speelt op één gsm, tegen de bot en online ranked zonder te betalen. De Party Pass, om spellen op meerdere gsm's of met een code te hosten, en sommige items zijn in-app-aankopen. De app toont reclame, en die kun je afkopen.">Yes. You download it for free and play on one phone, against the bot and online ranked without paying. The Party Pass, for hosting games on several phones or with a code, and some items are in-app purchases. The app shows ads, and you can buy those off.</p>
+        </details>
+        <details>
+          <summary><span data-nl="Welke iPhone of iPad heb ik nodig?">Which iPhone or iPad do I need?</span><svg aria-hidden="true"><use href="#i-down"/></svg></summary>
+          <p data-nl="Elke iPhone of iPad met iOS 26 of iPadOS 26, of nieuwer.">Any iPhone or iPad with iOS 26 or iPadOS 26, or later.</p>
+        </details>
+        <details>
+          <summary><span data-nl="Heeft iedereen de app nodig?">Does everyone need the app?</span><svg aria-hidden="true"><use href="#i-down"/></svg></summary>
+          <p data-nl="Op één gsm niet: jullie spelen samen op hetzelfde scherm. Voor Gsm's samen of een Privéspel installeert iedereen de app en doet gratis mee. Alleen wie host, heeft de Party Pass nodig.">On one phone, no: you all play on the same screen. For phones together or a Custom Game, everyone installs the app and joins for free. Only the host needs the Party Pass.</p>
+        </details>
+        <details>
+          <summary><span data-nl="Kunnen we zonder internet spelen?">Can we play without internet?</span><svg aria-hidden="true"><use href="#i-down"/></svg></summary>
+          <p data-nl="Ja, op één gsm en tegen de bot. Gsm's die samen liggen vinden elkaar rechtstreeks, dus je kunt spelen op café zonder wifi.">Yes, on one phone and against the bot. Phones that lie together find each other directly, so you can play in a café without Wi-Fi.</p>
+        </details>
+        <details>
+          <summary><span data-nl="Waarvoor dienen Kroontjes?">What are Crowns for?</span><svg aria-hidden="true"><use href="#i-down"/></svg></summary>
+          <p data-nl="Je geeft ze uit in de Shop aan doppen, matten, tafels, sporen en vieringen. Je verdient ze met gewonnen spellen, quests en je dagelijkse reeks. Elke prijs in de Shop staat vast.">You spend them in the Shop on caps, mats, tables, trails and celebrations. You earn them with wins, quests and your daily streak. Every price in the Shop is fixed.</p>
+        </details>
+        <details>
+          <summary><span data-nl="Krijg ik iets als ik een vriend uitnodig?">Do I get something for inviting a friend?</span><svg aria-hidden="true"><use href="#i-down"/></svg></summary>
+          <p data-nl="Ja, elk 250 Kroontjes. Je vriend geeft jouw code in, en jullie krijgen ze na het eerste spel dat je vriend uitspeelt.">Yes, 250 Crowns each. Your friend enters your code, and you both get them after the first game your friend plays to the end.</p>
+        </details>
+    </div>
+  </section>
 
-  <footer class="foot">
-    <p>© 2026 Victor Deleeck</p>
-    <nav aria-label="Footer">
-      <a href="https://apps.apple.com/app/cap-clash/id6829208121">App Store</a>
-      <a href="/capclash/privacy.html">Privacy</a>
-      <a href="/capclash/support.html">Support</a>
-      <a href="/capclash/contact.html">Contact</a>
-    </nav>
-  </footer>
-</div>
-<script src="/capclash/assets/mat.js?v=3" defer></script>
+  <section class="finale" aria-labelledby="finale-title">
+    <img class="app-icon" src="/capclash/assets/home/art/icon-512.webp" alt="" width="512" height="512" loading="lazy" decoding="async">
+    <h2 id="finale-title" data-nl="Jouw beurt.">Your turn.</h2>
+    <a class="btn btn-gold" href="https://apps.apple.com/app/cap-clash/id6829208121" data-nl="Download in de App Store">Download on the App Store</a>
+    <div class="scan">
+      <img src="/capclash/assets/home/art/qr.svg" alt="" width="35" height="35" loading="lazy">
+      <p data-nl="Of scan met je iPhone">Or scan with your iPhone</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>© 2026 Victor Deleeck</p>
+  <nav aria-label="Footer" data-aria-nl="Voettekst">
+    <a href="/capclash/support.html">Support</a>
+    <a href="/capclash/feedback.html">Feedback</a>
+    <a href="/capclash/contact.html">Contact</a>
+    <a href="/capclash/privacy.html">Privacy</a>
+    <a href="https://www.tiktok.com/@capclash_" rel="me noopener">TikTok</a>
+    <a href="https://www.instagram.com/capclash.game/" rel="me noopener">Instagram</a>
+  </nav>
+</footer>
+<script>window.capLang && capLang.apply();</script>
+<script type="module" src="/capclash/assets/home/home.js?v=2"></script>
 </body>
 </html>
